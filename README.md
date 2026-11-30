@@ -72,15 +72,9 @@ If the user's RSA key files already exist, the program loads them using the pass
 
 Clients must have the sender's public key to verify incoming messages. If clients want to communicate with one another, they must obtain the necessary public keys first. Otherwise, the receiving client will reject the message because it cannot verify the sender's signature.
 
-For example, before Bob receives his first message from Alice, Bob should enter:
+Each Client is prompted to enter the username of their recipient. Once it is entered, the client will receive that recipient's public key.
 
-```text
-key Alice
-```
-
-The server will return Alice's public key, which Bob's client stores for verification.
-
-When sending a message, the client automatically requests the recipient's public key if it is not already stored.
+I.e. When sending a message, the client automatically requests the recipient's public key if it is not already stored.
 
 ### 4. Send Messages
 
