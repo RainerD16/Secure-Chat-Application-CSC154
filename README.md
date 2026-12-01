@@ -1,4 +1,4 @@
-# Secure Chat Application — CSC154
+# Secure Chat Application
 
 ## Description
 
@@ -34,7 +34,7 @@ The application uses the Python `cryptography` library and the following algorit
 
 ## Requirements
 
-- Python 3
+- Python Language
 - Python `cryptography` library
 
 You can install the required library with the following Powershell command:
