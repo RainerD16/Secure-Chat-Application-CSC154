@@ -10,13 +10,13 @@ This application also includes a malicious server mode to test whether clients c
 
 ## Files
 
-`server.py` — This program will handle client connections, public-key requests, message forwarding, and malicious server testing.
+`server.py`: This program will handle client connections, public-key requests, message forwarding, and malicious server testing.
 
-`client.py` — This will allow users to register themselves into the system, exchange public keys, and send/receive encrypted messages.
+`client.py`: This will allow users to register themselves into the system, exchange public keys, and send/receive encrypted messages.
 
-`cryptographyUtil.py` — This contains the RSA and AES encryption/decryption functions, digital signatures, hashing, and replay protection.
+`cryptographyUtil.py`: This contains the RSA and AES encryption/decryption functions, digital signatures, hashing, and replay protection.
 
-`requirements.txt` — A list of the required Python package.
+`requirements.txt`: A list of the required Python package.
 
 ## Encryption and Security
 
