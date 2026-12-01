@@ -109,6 +109,9 @@ Select one of the following options:
 
 NOTE: Restart the server to select a different attack.
 
+## Video Demo
+[Watch a quick video of the application running here](https://www.youtube.com/watch?v=6XRH3Bq37Ok)
+
 ## Limitations
 
 The application runs locally using `127.0.0.1` and is designed for demonstration purposes.
