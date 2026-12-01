@@ -17,12 +17,10 @@ if maliciousMode:
     print("2. Modify message number")
     print("3. Redirect message to Carol")
     print("4. Replay message")
-
     attack = input("Select an attack: ")
 
 clients = {} #stores currently connected clients
 publicKeys = {} #stores public keys
-
 clientsLock = threading.Lock()
 
 # This converts plain text message into json format and sends it out
@@ -96,7 +94,6 @@ def clientConnection(clientSock, clientAddress):
                 break
             
             msg = json.loads(incomingData)
-
             # Check if a client is requesting another user's public key for sending encrypted messages
             if msg.get("type") == "key_request":
                 requestedUser = msg.get("username")
@@ -195,8 +192,6 @@ print(f"Server listening on PORT:{PORT} for connection...\n")
 while True:
     # Server will wait until a connectin is recieved. Server.accept() returns new socket object and client IP address and port number.
     clientSock, clientAddress = serverSock.accept()
-    
     # This creates a new thread per new client, allowing messages to be sent to server all at once. 
     clientThread = threading.Thread( target = clientConnection, args=(clientSock, clientAddress))
-    
     clientThread.start()

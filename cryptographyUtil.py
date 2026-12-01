@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 # Generates a new RSA key pair and saves both keys in PEM format
-def generate_keypair(username, password):
+def genKP(username, password):
     privateKey = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     publicKey = privateKey.public_key()
 
@@ -23,7 +23,7 @@ def generate_keypair(username, password):
     return privateKey, publicKey
 
 #Loads an RSA key pair from the user's existing PEM files
-def load_keypair(username, password):
+def loadKP(username, password):
 
     with open(f"{username}_private.pem", "rb") as file:    # Read the user's private key
         privateKey = serialization.load_pem_private_key(file.read(), password=password.encode("utf-8"))

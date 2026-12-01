@@ -7,7 +7,7 @@ import os
 import binascii
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import serialization
-from cryptographyUtil import generate_keypair, load_keypair, encryptAES, decryptAES, encryptRSA, decryptRSA, signMessage, verifyMessage, checkReplay
+from cryptographyUtil import genKP, loadKP, encryptAES, decryptAES, encryptRSA, decryptRSA, signMessage, verifyMessage, checkReplay
 
 HOST = "127.0.0.1"
 PORT = 5000
@@ -21,9 +21,9 @@ keyReceived = threading.Event() #flags when another public key has been received
 
 #Check if the user's RSA key pair already exists
 if os.path.exists(f"{username}_private.pem") and os.path.exists(f"{username}_public.pem"):
-    privateKey, publicKey = load_keypair(username, password)
+    privateKey, publicKey = loadKP(username, password)
 else:
-    privateKey, publicKey = generate_keypair(username, password)
+    privateKey, publicKey = genKP(username, password)
 
 #This converts the public key into PEM text for registration purposes
 publicKeyPEM = publicKey.public_bytes(encoding=serialization.Encoding.PEM, format=serialization.PublicFormat.SubjectPublicKeyInfo).decode("utf-8")
@@ -92,7 +92,6 @@ def receiveMessages(serverFile):
         except OSError as error:
             print(f"\nConnection error: {error}")
             break
-
 
 clientSock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 clientSock.connect((HOST,PORT))
